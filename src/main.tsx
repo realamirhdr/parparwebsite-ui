@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import * as React from "react";
+import {BrowserRouter} from "react-router-dom";
 
 if (import.meta.env.DEV) {
     const whyDidYouRender = await import('@welldone-software/why-did-you-render');
@@ -15,7 +16,10 @@ if (import.meta.env.DEV) {
 
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+    <BrowserRouter>
+        <StrictMode>
+            <App />
+        </StrictMode>,
+    </BrowserRouter>
+
 )
