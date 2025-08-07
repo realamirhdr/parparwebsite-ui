@@ -1,8 +1,12 @@
 import PortfolioCard from "../components/PortfolioCard.tsx";
-import {motion, useScroll, useTransform} from "framer-motion";
+import {motion, useMotionValueEvent, useScroll, useTransform} from "framer-motion";
 import {useRef} from "react";
 
-export default function PortfolioGridSection() {
+type Props = {
+    onScaleComplete: (isFullyScaled: boolean) => void
+}
+
+export default function PortfolioGridSection({ onScaleComplete }: Props) {
 
     const imageHeight = "58vh";
     const imageWidth = "18vw";
@@ -17,6 +21,15 @@ export default function PortfolioGridSection() {
     // Animate scale from 80% → 100% → 80%
     const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.4, 1, 1])
     const borderRadius = useTransform(scrollYProgress, [0, 0.5, 1], ['2rem', '0rem', '2rem'])
+
+    useMotionValueEvent(scale, "change", (latest) => {
+        // console.log("Latest:" + latest)
+        if (latest >= 0.99) {
+            onScaleComplete(true) // fully scaled
+        } else if (latest <= 0.95) {
+            onScaleComplete(false) // scaled down
+        }
+    })
 
     return (
         <div className="relative h-full w-full bg-transparent">

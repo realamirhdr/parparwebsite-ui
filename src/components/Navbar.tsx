@@ -1,14 +1,14 @@
 import '../index.css'
 import '../App.css'
 import {useLocation, useNavigate} from "react-router-dom";
+import { useNavbar } from "../context/NavbarContext.tsx"
 
-interface NavbarProps {
-    isDark: boolean;
-}
 
-export default function Navbar({ isDark }: NavbarProps) {
+export default function Navbar() {
     const navigate = useNavigate();
     const location = useLocation();
+
+    const { textColor } = useNavbar()
 
     const handleNavClick = (sectionId: string) => {
         if (location.pathname === "/") {
@@ -26,7 +26,7 @@ export default function Navbar({ isDark }: NavbarProps) {
                     <img src="logo.png" alt="Logo" onClick={() => handleNavClick("Home")} className="h-8"/>
 
                     {/* Page Links */}
-                    <ul className={`flex space-x-8 ${isDark} ? text-gray-200 : text-black`}>
+                    <ul className={`flex space-x-8  transition-colors duration-500 ${textColor !== "white" ? "text-white" : "text-black"}`}>
                         <button onClick={() => handleNavClick("Home")}>Home</button>
                         <button onClick={() => handleNavClick("Portfolios")}>Portfolios</button>
                         <button onClick={() => handleNavClick("About")}>About</button>
