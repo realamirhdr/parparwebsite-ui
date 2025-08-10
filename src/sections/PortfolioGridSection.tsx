@@ -1,19 +1,29 @@
 import PortfolioCard from "../components/PortfolioCard.tsx";
 import {motion, useMotionValueEvent, useScroll, useTransform} from "framer-motion";
-import {useRef} from "react";
+import {useEffect, useRef, useState} from "react";
+import {getPortfolios, type PortfolioItem} from "../services/PortfolioService.ts";
 
 type Props = {
     onScaleComplete: (isFullyScaled: boolean) => void
 }
 
-export default function PortfolioGridSection({ onScaleComplete }: Props) {
+export default function PortfolioGridSection({onScaleComplete}: Props) {
 
-    const imageHeight = "58vh";
-    const imageWidth = "18vw";
+    const [portfolios, setPortfolios] = useState<PortfolioItem[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        getPortfolios()
+            .then((data) => setPortfolios(data.slice(2, 5)))
+            .finally(() => setLoading(false));
+    }, []);
+
+    const imageHeight = "72vh";
+    const imageWidth = "30vw";
 
     const ref = useRef(null)
 
-    const { scrollYProgress } = useScroll({
+    const {scrollYProgress} = useScroll({
         target: ref,
         offset: ['start end', 'end start'], // scroll progress relative to this section
     })
@@ -35,48 +45,36 @@ export default function PortfolioGridSection({ onScaleComplete }: Props) {
         <div className="relative h-full w-full bg-transparent">
             <motion.div
                 ref={ref}
-                style={{scale, borderRadius, willChange: 'transform',
+                style={{
+                    scale, borderRadius, willChange: 'transform',
                     backgroundImage: `url("./CardBackground.png")`
-            }}
+                }}
                 className="bg-amber-50 w- h-[100vh] mx-auto sticky top-0 z-10 flex items-center justify-center text-4xl text-black shadow-2xl"
             >
 
                 <div className="h-[100vh] w-[80vw] rounded-2xl flex flex-col items-center justify-center">
 
-                    <div
-                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1">
+                    {loading ? (
+                        <div className="min-h-[300px] flex items-center justify-center">
+                            <p>Loading...</p>
+                        </div>
+                    ) : (
+                        <div
+                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
 
-
-                        <PortfolioCard title="Sample Title"
-                                       description="lorem ipsum kir kir kir koskesh haroomzade kharkose pedar madar jende."
-                                       imageUrl={"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80"}
-                                       cardHeight={imageHeight}
-                                       cardWidth={imageWidth}
-                                       overlayHeightPercent={30}
-
-                        />
-                        <PortfolioCard title="Sample Title"
-                                       description="lorem ipsum kir kir kir koskesh haroomzade kharkose pedar madar jende."
-                                       imageUrl={"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80"}
-                                       cardHeight={imageHeight}
-                                       cardWidth={imageWidth}
-                                       overlayHeightPercent={30}
-
-
-                        />
-                        <PortfolioCard title="Sample Title"
-                                       description="lorem ipsum kir kir kir koskesh haroomzade kharkose pedar madar jende."
-                                       imageUrl={"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=800&q=80"}
-                                       cardHeight={imageHeight}
-                                       cardWidth={imageWidth}
-                                       overlayHeightPercent={30}
-
-
-                        />
-
-
-                    </div>
-
+                            {portfolios.map((it) => (
+                                <PortfolioCard
+                                    key={it.id}
+                                    title={it.title}
+                                    description={it.caption} // fill if you have one; keeping empty here
+                                    imageUrl={`https://localhost:7113/${it.thumbnailUrl}`} // API returns relative path
+                                    cardHeight={imageHeight}
+                                    cardWidth={imageWidth}
+                                    overlayHeightPercent={30}
+                                />
+                            ))}
+                        </div>
+                    )}
                 </div>
             </motion.div>
         </div>
