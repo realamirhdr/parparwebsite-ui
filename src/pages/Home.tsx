@@ -3,6 +3,7 @@ import PortfolioGridSection from "../sections/PortfolioGridSection.tsx";
 import {useEffect, useRef, useState} from "react";
 import {useLocation} from "react-router-dom";
 import {useNavbar} from "../context/NavbarContext.tsx";
+import AboutMeSection from "../sections/AboutMeSection.tsx";
 
 export default function Home() {
 
@@ -69,10 +70,10 @@ export default function Home() {
                     <PortfolioGridSection onScaleComplete={(hasScaled) => setPortfolioHasScaled(hasScaled)}/>
                 </section>
 
-                <section id="About" className="snap-start h-[100vh] w-full flex justify-center items-center">
-                    <div className={`bg-white h-[80vh] w-[50vw] flex justify-center items-center`}>
-                        This is where my CV goes
-                    </div>
+                <section id="About" className="snap-start h-[100vh] w-full flex flex-row justify-center items-center gap-16">
+                    {/*<div className={`bg-white h-[80vh] w-[50vw] flex justify-center items-center`}>*/}
+                        <AboutMeSection/>
+                    {/*</div>*/}
                 </section>
 
             </main>
