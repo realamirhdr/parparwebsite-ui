@@ -14,12 +14,10 @@ export default function PortfolioGridSection({onScaleComplete}: Props) {
 
     useEffect(() => {
         getPortfolios()
-            .then((data) => setPortfolios(data.slice(2, 5)))
+            .then((data) => setPortfolios(data))
             .finally(() => setLoading(false));
     }, []);
 
-    const imageHeight = "72vh";
-    const imageWidth = "30vw";
 
     const ref = useRef(null)
 
@@ -41,6 +39,19 @@ export default function PortfolioGridSection({onScaleComplete}: Props) {
         }
     })
 
+    const ratio =
+        portfolios.length === 3 ? 2 / 3 :
+            portfolios.length === 2 ? 5 / 6 :
+                portfolios.length === 1 ? 4 / 3 :
+                    1; // default fallback
+
+
+    const heightPercent =
+        portfolios.length === 3 ? "80%" :
+            portfolios.length === 2 ? "70%" :
+                portfolios.length === 1 ? "50%" :
+                    ""; // default fallback
+
     return (
         <div className="relative h-full w-full bg-transparent">
             <motion.div
@@ -60,17 +71,22 @@ export default function PortfolioGridSection({onScaleComplete}: Props) {
                         </div>
                     ) : (
                         <div
-                            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-
+                            className={`
+                                grid place-items-center justify-center content-center h-full w-full
+                                ${portfolios.length === 1 ? "grid-cols-1" : ""}
+                                ${portfolios.length === 2 ? "grid-cols-1 sm:grid-cols-2 gap-5" : ""}
+                                ${portfolios.length === 3 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10" : ""}
+                              `}
+                                                    >
                             {portfolios.map((it) => (
                                 <PortfolioCard
                                     key={it.id}
                                     title={it.title}
                                     description={it.caption} // fill if you have one; keeping empty here
                                     imageUrl={`https://localhost:7113/${it.thumbnailUrl}`} // API returns relative path
-                                    cardHeight={imageHeight}
-                                    cardWidth={imageWidth}
                                     overlayHeightPercent={30}
+                                    ratio={ratio}
+                                    heightPercent={heightPercent}
                                 />
                             ))}
                         </div>

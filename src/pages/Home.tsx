@@ -26,8 +26,6 @@ export default function Home() {
             const visibleHeight = Math.min(rect.bottom, windowHeight) - Math.max(rect.top, 0)
             const ratio = visibleHeight > 0 ? visibleHeight / rect.height : 0
 
-            console.log("Scroll event | ratio:", ratio, "Scaled:", portfolioHasScaled)
-
             if (portfolioHasScaled && ratio > 0.2) {
                 setTextColor("white")
             } else {
@@ -57,7 +55,7 @@ export default function Home() {
         <>
             {/* 🔹 Background Image that scrolls with page */}
             <div className="absolute top-0 left-0 w-full -z-10">
-                <img src="/Home.png" className="w-full h-[300vh] object-cover"/>
+                <img src="/Home.png" alt={""} className="w-full h-[300vh] object-cover"/>
             </div>
 
             <main className="w-full h-full flex flex-col snap-y snap-mandatory ">

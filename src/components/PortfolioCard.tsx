@@ -1,43 +1,47 @@
+import SmartImage from "./SmartImage.tsx";
+
 type PortfolioCardProps = {
     title: string
     description: string
     imageUrl: string
-    cardHeight: string // e.g. "55vh"
-    cardWidth: string  // e.g. "clamp(160px, 18vw, 260px)"
     overlayHeightPercent: number // e.g. 30
+    ratio: number,
+    heightPercent: string
 }
 
 export default function PortfolioCard({
                                           title,
                                           description,
                                           imageUrl,
-                                          cardHeight,
-                                          cardWidth,
                                           overlayHeightPercent,
+                                          ratio,
+                                          heightPercent,
                                       }: PortfolioCardProps) {
 
     const fadeInPosition = (overlayHeightPercent * 2) / 3
-
+    console.log(imageUrl)
     return (
-        <div className={`flex flex-row justify-center items-center`} style={{
-            height: cardHeight,
-            width: cardWidth,
+        <div className={`flex flex-row justify-center items-center w-full h-full`} style={{
+            aspectRatio: ratio
         }}>
             <div
                 className="ring-1 ring-white/30 shadow-black shadow-2xl rounded-xl overflow-hidden scale-100 hover:scale-105 transition duration-500 hover:shadow-2xl hover:shadow-amber-950"
                 style={{
-                    height: "85%",
-                    width: "85%",
-                    maxHeight: "600px",
-                    maxWidth: "400px",
+                     height: heightPercent,
+                     width: heightPercent,
+                    // maxHeight: "600px",
+                    // maxWidth: "400px",
                 }}
             >
                 <div className="relative h-full">
-                    <img
-                        src={imageUrl}
-                        alt={title}
-                        className="w-full h-full object-cover z-10"
-                    />
+                    {/*<img*/}
+                    {/*    src={imageUrl}*/}
+                    {/*    alt={title}*/}
+                    {/*    className="w-full h-full object-cover object-top z-10"*/}
+                    {/*/>*/}
+
+                    <SmartImage src={imageUrl}
+                                className="w-full h-[85%] z-10"/>
 
                     {/* Gradient fade from black to dark */}
                     <div
