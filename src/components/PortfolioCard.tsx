@@ -1,6 +1,9 @@
 import SmartImage from "./SmartImage.tsx";
+import { useNavigate } from "react-router-dom";
+import { toDashSeparated } from "../../utils/StringUtils.ts";
 
 type PortfolioCardProps = {
+    id: number
     title: string
     description: string
     imageUrl: string
@@ -10,6 +13,7 @@ type PortfolioCardProps = {
 }
 
 export default function PortfolioCard({
+                                          id,
                                           title,
                                           description,
                                           imageUrl,
@@ -19,7 +23,7 @@ export default function PortfolioCard({
                                       }: PortfolioCardProps) {
 
     const fadeInPosition = (overlayHeightPercent * 2) / 3
-    console.log(imageUrl)
+    const navigate = useNavigate();
     return (
         <div className={`flex flex-row justify-center items-center w-full h-full`} style={{
             aspectRatio: ratio
@@ -34,12 +38,6 @@ export default function PortfolioCard({
                 }}
             >
                 <div className="relative h-full">
-                    {/*<img*/}
-                    {/*    src={imageUrl}*/}
-                    {/*    alt={title}*/}
-                    {/*    className="w-full h-full object-cover object-top z-10"*/}
-                    {/*/>*/}
-
                     <SmartImage src={imageUrl}
                                 className="w-full h-[85%] z-10"/>
 
@@ -68,6 +66,7 @@ export default function PortfolioCard({
                              <p className="line-clamp-2 text-base leading-snug">{description}</p>
 
                             <button
+                            onClick={() => navigate(`/Portfolios?portfolioid=${toDashSeparated(id.toString())}`)}
                                 className="mt-auto w-full text-sm text-black bg-[#CBBEB5] hover:bg-[#A8988E] py-2.5 rounded-lg transition-colors"
                             >
                                 View Portfolio

@@ -81,6 +81,7 @@ export default function PortfolioGridSection({onScaleComplete}: Props) {
                             {portfolios.map((it) => (
                                 <PortfolioCard
                                     key={it.id}
+                                    id={it.id}
                                     title={it.title}
                                     description={it.caption} // fill if you have one; keeping empty here
                                     imageUrl={`https://localhost:7113/${it.thumbnailUrl}`} // API returns relative path

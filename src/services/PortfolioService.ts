@@ -20,7 +20,36 @@ export async function getPortfolios(): Promise<PortfolioItem[]> {
         }
     );
 
-    console.log(response.data)
+    return response.data;
+}
+
+
+export interface PortfolioImage {
+    imageUrl: string;
+}
+
+export interface Portfolio {
+    id: number;
+    thumbnailUrl: string;
+    title: string;
+    caption: string;
+    images: PortfolioImage[];
+}
+
+export async function getPortfolioById(id: string): Promise<Portfolio> {
+    const response = await axios.get<Portfolio>(
+        "https://localhost:7113/Portfolio/GetById?PortfolioId=" + id,
+        {
+            headers: {
+                Accept: "*/*",
+            },
+
+            params: {
+                PortfolioId: id,
+            }
+
+        }
+    );
 
     return response.data;
 }

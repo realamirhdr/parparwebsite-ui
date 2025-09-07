@@ -1,7 +1,7 @@
 import Navbar from "./components/Navbar.tsx";
 import './App.css'
-import Home from "./pages/Home.tsx";
 import {NavbarProvider} from "./context/NavbarContext.tsx";
+import {Outlet} from "react-router-dom";
 
 
 function App() {
@@ -13,9 +13,8 @@ function App() {
             <NavbarProvider>
                 <Navbar/>
 
-                <Home/>
+                <Outlet />
             </NavbarProvider>
-
         </>
     );
 }
