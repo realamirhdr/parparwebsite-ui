@@ -16,13 +16,23 @@ export default function Navbar() {
 
     const handleNavClick = (sectionId: string) => {
         if (location.pathname === "/") {
-            document.getElementById(sectionId)?.scrollIntoView({behavior: 'smooth'});
+            // Already on homepage → smooth scroll
+            document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
         } else {
-            navigate(`/#${sectionId}`);
+            // Coming from another page → jump instantly
+            document.documentElement.classList.add("instant-scroll");
+
+            navigate(`/#${sectionId}`); // your router navigation
+            // Remove the class after navigation so next clicks use smooth
+            setTimeout(() => {
+                document.documentElement.classList.remove("instant-scroll");
+            }, 100);
         }
     }
 
     useEffect(() => {
+        if (!location.pathname.startsWith("/Portfolios")) return;
+
         if (!hideOnScroll) return;
 
         const handleScroll = () => {
@@ -47,7 +57,7 @@ export default function Navbar() {
 
                     {/* Page Links */}
                     <ul className={`flex space-x-8  transition-colors duration-500 ${textColor !== "white" ? "text-white" : "text-black"}`}>
-                        <button onClick={() => handleNavClick("Home")}>Home</button>
+                        <button onClick={() => handleNavClick("Hero")}>Home</button>
                         <button onClick={() => handleNavClick("Portfolios")}>Portfolios</button>
                         <button onClick={() => handleNavClick("About")}>About</button>
                         <button>Contact</button>

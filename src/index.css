@@ -23,3 +23,18 @@
     font-style: italic;
 }
 
+@keyframes fade {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+.animate-fade {
+    animation: fade 0.7s ease-in-out;
+}
+
+html {
+    scroll-behavior: smooth; /* for in-page nav */
+}
+html.instant-scroll {
+    scroll-behavior: auto; /* disables smooth scroll */
+}
